@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Of Dreams and Lucidity</title>
+  <script>
+    let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    try { theme = localStorage.getItem("journal.theme") || theme; } catch {}
+    document.documentElement.dataset.theme = theme;
+  </script>
+  <style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --paper:#faf9f4;--surface:#efefe6;--ink:#1b3736;--muted:#536966;--rule:#d6ddd3;--rust:#a44723;
+  --serif:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;
+  --sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --sun:#ed9064;--mist:#c1d4c8;--far:#82aaa2;--mid:#48827b;--near:#215951;--deep:#163c38;--light:#fff3d2
+}
+:root[data-theme=dark]{
+  color-scheme:dark;--paper:#112222;--surface:#1c3333;--ink:#f3ece0;--muted:#adbfba;--rule:#334949;--rust:#ffad80;
+  --sun:#ffd396;--mist:#315354;--far:#426969;--mid:#54938d;--near:#29635f;--deep:#0a1517;--light:#ffd499
+}
+body{margin:0;color:var(--ink);background-color:var(--paper);font:16px/1.8 var(--sans)}
+.wrap{width:min(86%,1020px);margin-inline:auto}
+a{color:inherit;text-decoration:none}
+a:hover,.entry:hover h3,nav a[aria-current]{color:var(--rust)}
+:focus-visible{outline:2px solid var(--rust);outline-offset:5px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.4}
+h1{letter-spacing:.02em}
+.bar,.brand,nav,.tools,.meta,footer,.archive-link,.search{display:flex;align-items:center}
+.bar,footer,.tools{justify-content:space-between}
+.bar{height:86px;border-bottom:1px solid var(--rule)}
+.brand{gap:10px;font:600 19px/1.2 Georgia,serif;letter-spacing:-.35px}
+.brand svg{width:36px;margin-left:-3px}
+nav{gap:32px;font-size:15px}
+nav a{position:relative}
+nav a[aria-current]::after{content:"";position:absolute;left:10%;right:10%;top:118%;height:2px;background:var(--rust)}
+#mode{background:none;border:0;cursor:pointer;color:inherit;width:36px;height:36px;padding:7px;margin-right:-6px}
+#mode:hover{color:var(--rust)}
+.sun,[data-theme=dark] .moon{display:none}
+[data-theme=dark] .sun{display:block}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:52px 0 45px}
+.heading{flex:1 1 auto;position:relative;z-index:1;min-width:0;overflow-wrap:anywhere}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(45px,5.6vw,76px);letter-spacing:-.045em;line-height:1.04;font-weight:400;text-wrap:balance}
+.hero h1 em{font-size:.83em;color:var(--rust);letter-spacing:-.04em}.hero p{color:var(--muted);font-size:17px;margin:18px 0 0;line-height:1.9}
+.scene{width:53%;height:auto;display:block;flex-shrink:0}
+.tools{padding-bottom:15px;border-bottom:1px solid var(--ink);gap:12px}
+.tools h2{font-size:23px;letter-spacing:.03em}
+small{display:inline-block;vertical-align:middle;font:400 13px var(--sans);color:var(--muted);letter-spacing:normal}
+.filters{display:flex;align-items:center;gap:12px;min-width:0}
+.search,#tag{padding:6px 13px;border:1px solid var(--rule);border-radius:24px;color:var(--muted);height:40px}
+.search{gap:9px;min-width:0}
+#tag{max-width:175px;background:var(--paper);font:14px var(--sans);cursor:pointer}
+.search:focus-within{border-color:var(--rust);box-shadow:0 0 0 1px var(--rust)}
+kbd{font:13px/1.4 var(--sans);border:1px solid var(--rule);padding:0 6px;border-radius:5px}
+.search:focus-within kbd{visibility:hidden}
+#reset{font:inherit;cursor:pointer;color:var(--rust);border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+.search svg{width:17px;height:17px;flex:none}
+input{width:165px;min-width:0;font:14px/1.7 var(--sans);background:transparent;border:0;padding:0;color:var(--ink)}
+input:focus-visible{outline:none}
+input::placeholder{color:var(--muted);opacity:1}
+.entry{position:relative;display:block;padding:30px 62px 34px 0;border-bottom:1px solid var(--rule)}
+.entry h3{font-size:25px;margin:10px 0;letter-spacing:.01em;overflow-wrap:anywhere;text-wrap:balance}
+.entry p,#empty{color:var(--muted);font-size:15px;max-width:760px;line-height:1.95;overflow-wrap:anywhere}
+.entry i{font:26px/1.2 Arial,sans-serif;position:absolute;right:6px;top:43%;color:var(--muted)}
+.entry:hover i{transform:translate(2px,-2px);color:var(--rust)}
+.meta{gap:8px 15px;flex-wrap:wrap;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.meta span{color:var(--rust);font-weight:500}
+.meta span::before{content:"#";padding-right:3px;opacity:.8}
+.scope{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;margin:16px 0 -12px}
+.scope svg{height:15px;width:15px;flex:none}
+.meta small:first-child{font-size:12px;color:var(--muted);border:1px solid var(--rule);padding:0 7px;border-radius:4px;line-height:1.7}
+.no-post{padding:24px 0;color:var(--muted)}
+#empty{padding:40px 0}
+footer{margin-top:64px;margin-bottom:35px;color:var(--muted);font-size:13px}
+.archive,.article{max-width:720px;margin:58px auto 96px;overflow-wrap:anywhere}
+.archive h1,.article h1{font-size:clamp(30px,4vw,42px)}
+.archive h2{margin:40px 0 15px;color:var(--rust);font-size:25px}
+.archive-link{border-top:1px solid var(--rule);gap:30px;padding:18px 0}
+.archive-link:last-child{border-bottom:1px solid var(--rule)}
+.archive-link time{font-size:14px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.archive-link b{font-weight:500}
+.month{margin:16px 0 24px}
+.month summary{cursor:pointer;padding:8px 0;font-weight:600}
+.month small{margin-left:12px}
+.month summary::marker{color:var(--rust)}
+.back{font-size:14px;color:var(--muted)}
+.article .meta{margin:38px 0 12px}
+.article>h1{border-bottom:1px solid var(--rule);padding-bottom:25px;text-wrap:balance}
+#progress{position:fixed;inset:0 0 auto;height:3px;z-index:2;transform-origin:left;background:var(--rust);pointer-events:none}
+.toc{margin-top:24px;padding:12px 20px;border-radius:8px;background:var(--surface);font-size:15px}
+.toc summary{color:var(--muted);cursor:pointer;font-weight:500}
+.toc summary::marker{color:var(--rust)}
+.toc a{display:block;padding:.25em 0 .25em 1.2em}
+.toc a.h3{padding-left:2.6em;font-size:.95em}
+.toc a:first-of-type{margin-top:8px}
+.top{display:block;width:fit-content;margin:3em 0 0 auto;color:var(--rust);font-size:14px}
+.prose [id]{scroll-margin-top:28px}
+.prose [id]:focus{outline:none;color:var(--rust)}
+.prose{font-size:17px;line-height:2;margin-top:30px}
+.prose p,.prose ul,.prose ol,.prose pre,.prose blockquote,.prose table{margin:1.3em 0}
+.prose a{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+.prose h1,.prose h2,.prose h3{margin:1.65em 0 .6em;font-size:1.45em}
+.prose h3{font-size:1.2em}
+.prose blockquote{padding-left:1.3em;margin-left:0;border-left:3px solid var(--rust);color:var(--muted)}
+.prose code{font: .9em/1.8 Consolas,monospace;background:var(--surface);padding:.14em .35em;border-radius:4px}
+.prose pre{overflow-x:auto;background:var(--surface);padding:1em 1.25em;border-radius:8px}
+.prose pre code{padding:0}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:1em;background:var(--surface);color:var(--muted);font:13px/2 var(--sans);padding:9px 20px;border-bottom:1px solid var(--rule);border-radius:8px 8px 0 0}
+.code-bar button{cursor:pointer;border:none;background:none;color:var(--rust);font:inherit;white-space:nowrap}
+.code-bar+pre{margin-top:0;border-radius:0 0 8px 8px}
+.prose pre{--literal:#146553;--symbol:#6242a0;--number:#005da4}
+[data-theme=dark] .prose pre{--literal:#95dfbf;--symbol:#d7b7ff;--number:#8ad1ff}
+.prose pre :is(.k,.kd,.kn,.kp,.kr,.kt,.kc,.ow,.nt){color:var(--rust);font-weight:bold}
+.prose pre :is(.s,.s1,.s2,.sd,.se,.si,.sa,.sb,.sr,.sh,.sc,.sx,.ss){color:var(--literal)}
+.prose pre :is(.nf,.nb,.nc,.nd,.na,.fm,.bp,.nn,.ne){color:var(--symbol)}
+.prose pre :is(.mi,.mf,.mh,.mo,.mb,.m,.il){color:var(--number)}
+.prose pre :is(.c,.c1,.cm,.cp,.cs,.ch){color:var(--muted);font-style:italic}
+.math.inline{display:inline-block;max-width:100%;vertical-align:middle;overflow-x:auto;line-height:1.4}
+.math.block{display:block;overflow-x:auto;padding:1em .25em;margin:1em 0;font-size:1.18em;line-height:1.4}
+.math.block math{width:fit-content;margin:auto}
+.prose table{display:block;overflow:auto;border-collapse:collapse;font-size:.95em}
+.prose td,.prose th{border:1px solid var(--rule);padding:.3em .9em}
+.prose th{background:var(--surface)}
+.prose img{max-width:100%;height:auto;border-radius:6px}
+.prose p>img:only-child{display:block;margin:1em auto}
+.prose hr{border:0;border-top:1px solid var(--rule);margin:2.5em 0}
+@media(max-width:760px){
+  .wrap{width:89%}.bar{height:70px}.brand{font-size:16px;gap:5px}.brand svg{width:30px}
+  nav{gap:18px;font-size:14px}.hero{display:block;padding:40px 0 34px}
+  .hero h1{font-size:clamp(44px,13vw,63px);max-width:8.2em}.hero p{margin-top:10px;font-size:15px}
+  .scene{width:100%;max-width:430px;margin:16px auto 0}
+  .tools{align-items:stretch;flex-direction:column}.tools h2{font-size:20px}.search{flex:1;padding:4px 12px;gap:7px}
+  .filters{gap:8px}#tag{max-width:36%;padding:4px 8px}.filters kbd{display:none}
+  input{width:100%;font-size:16px}.entry{padding:22px 0 26px}.entry h3{font-size:21px}.entry i{display:none}
+  .archive,.article{margin:32px auto 50px}.archive-link{gap:14px}.prose{font-size:16px}.article .meta{margin-top:24px}
+  footer{margin-top:42px}
+}
+@media(max-width:430px){
+  .brand{font-size:14px}nav{gap:12px}.brand svg{width:24px}.search input{font-size:16px}
+  .meta{column-gap:10px}.hero{padding:34px 0 22px}.hero h1{font-size:12vw}
+}
+@media(max-width:350px){.brand{font-size:13px}.brand svg{display:none}nav{gap:10px}}
+@media print{.bar,footer,.back,.filters,.top,.toc,#progress,.code-bar{display:none}.wrap{width:100%}}
+</style>
+</head>
+<body>
+<div id="progress" hidden aria-hidden="true"></div>
+<header class="bar wrap">
+  <a class="brand" href="#home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-24 20 20)">
+      <circle cx="20" cy="20" r="12.5" fill="currentColor"/>
+      <path d="M7.7 20C-6 27 43 27 32.4 20" fill="none" stroke="var(--paper)" stroke-width="3.2"/>
+      <path d="M8 16.5C-12 27.5 52 27.5 32 16.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="35" cy="10" r="2.6" fill="var(--rust)"/>
+    </g></svg>
+    BluePlanetSlumberer
+  </a>
+  <nav aria-label="主导航">
+    <a href="#home">首页</a><a href="#archive">归档</a>
+    <button id="mode" type="button" title="切换明暗模式" aria-label="切换明暗模式">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></g>
+      </svg>
+    </button>
+  </nav>
+</header>
+<main class="wrap">
+  
+  <section class="page" id="home">
+    <div class="hero">
+      <div class="heading"><h1>Of Dreams <em>and</em> Lucidity</h1><p>记下学习中的疑问、尝试和思考。</p></div>
+      <svg xmlns="http://www.w3.org/2000/svg" class="scene" viewBox="0 0 600 300" role="img" aria-label="月光下的山林和湖面，一叶小帆船正驶向远方">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#15343e"/><stop offset=".52" stop-color="#49797f"/>
+      <stop offset=".83" stop-color="#ffcd96"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#6faaa6"/><stop offset="1" stop-color="#75a29a" stop-opacity=".24"/>
+    </linearGradient>
+    <path id="fir" d="M0 0l-1 8-3 5 3-1-6 8 4-1-6 8 5-1-7 9 5-1-8 10 11-3 3 1 2 1 11 2-6-10 4 1-7-9 5 1-6-9 4 2-6-10 3 2-4-8ZM-1 39h2v10h-2z"/>
+    <g id="copse">
+      <use href="#fir" transform="translate(0 14) scale(.5 .72)"/>
+      <use href="#fir" transform="translate(7 0) scale(.7 1)"/>
+      <use href="#fir" transform="translate(15 23) scale(.45 .53)"/>
+      <use href="#fir" transform="translate(20 11) scale(.64 .78)"/>
+      <use href="#fir" transform="translate(28 20) scale(.48 .59)"/>
+    </g>
+    <path id="star" d="M0-7Q.6-.5 5 0 .6.6 0 7-.6.5-5 0-.6-.5 0-7"/>
+    <pattern id="dust" width="63" height="35" patternUnits="userSpaceOnUse">
+      <g fill="#fffbe7"><circle cx="3" cy="15" r=".85"/><circle cx="19" cy="32" r=".68"/>
+      <circle cx="31" cy="6" r="1"/><circle cx="47" cy="24" r=".65"/><circle cx="55" cy="8" r=".42"/></g>
+    </pattern>
+    <path id="sky" d="M127 183a175 175 0 0 1 350 0Z"/>
+  </defs>
+  <use href="#sky" fill="url(#dusk)"/><use href="#sky" fill="url(#dust)" opacity=".8"/>
+  <g fill="#ffe8b9">
+    <path d="M329 36a31 31 0 1 0 26 49 34 34 0 1 1-26-49Z"/>
+    <use href="#star" x="235" y="59"/><use href="#star" x="395" y="93"/>
+    <use href="#star" transform="translate(378 55) scale(.52)"/><use href="#star" transform="translate(344 62) scale(.66)"/>
+    <use href="#star" transform="translate(210 113) scale(.8)"/>
+    <path d="M167 106l63-29-60 31z" opacity=".74"/>
+  </g>
+  <g fill="var(--rust,#a44723)">
+    <use href="#star" x="126" y="76"/><use href="#star" x="491" y="54"/>
+    <use href="#star" transform="translate(516 82) scale(.6)"/>
+    <circle cx="140" cy="58" r="1.8"/><circle cx="104" cy="93" r="1.4"/>
+  </g>
+  <g fill="#ffebc8" opacity=".46">
+    <path d="M106 127q12-6 27-5 11-15 28-1 13-3 31 6Z"/>
+    <path d="M357 119q11-6 34-5 10-10 22-4 22-17 40 2 22 0 41 6Z"/>
+    <path d="M471 132h66q-24-9-41-4Z"/>
+  </g>
+  <path fill="var(--mist,#c1d4c8)" d="M37 186l69-45 16 8 37-14 30 6 54-39 21 17 16 9 27 19 30-11 20-10 43 18 31-4 38-12 14 3 25-17 52 74Z"/>
+  <path fill="var(--far,#82aaa2)" d="M39 200l108-39 38-20 13 3 12-10 33-32-16 37 14-8 17 21 20-11 28 14 29-16 21-11 14 7 9-5 24 11 30-21 14 8 20-28 15 18 17 6 54 62 24 16Z"/>
+  <path fill="var(--light,#fff3d2)" opacity=".94" d="M211 133l32-31 22 17 13 16-26-14-1 9-9-14-16 20 4-11ZM448 127l19-27 15 18 13 5-11 2-12-7-5 3-3-10Z"/>
+  <path fill="var(--mid,#48827b)" d="M58 201l36-31 23-6 40-32 33 28 21 6 23-6 16-11 33 12 32 10 36-5 42-25 25 7 49-27 32 33 23-16 32 43 36 24Z"/>
+  <path fill="url(#lake)" d="M56 195h493l-35 37-97 5 31 8-39 5 12 5-27 4 20 5-72 5 33 5-23 3H214l-58-6 36-5-60-7 27-5-41-5 52-9-90-7Z"/>
+  <path fill="var(--near,#215951)" d="M11 211l39-10 37-20 62-10 37 13 24 3 14 8 25 3-105 8-42 11Zm303-19 51-11 37-21 51-9 77 21 30 26Z"/>
+  <g fill="var(--near,#215951)">
+    <use href="#copse" transform="translate(103 148) scale(.58)"/><use href="#copse" transform="translate(121 143) scale(.66)"/>
+    <use href="#copse" transform="translate(141 140) scale(.74)"/><use href="#copse" transform="translate(162 153) scale(.58)"/>
+    <use href="#copse" transform="translate(180 165) scale(.46)"/><use href="#copse" transform="translate(195 171) scale(.35)"/>
+    <use href="#copse" transform="translate(369 165) scale(.33)"/><use href="#copse" transform="translate(381 152) scale(.46)"/>
+    <use href="#copse" transform="translate(394 146) scale(.44)"/><use href="#copse" transform="translate(411 132) scale(.57)"/>
+    <use href="#copse" transform="translate(432 125) scale(.64)"/>
+  </g>
+  <g fill="var(--deep,#163c38)">
+    <path d="M5 216q30-12 64-12l26-20 30 7 31 17 32 3 12 7 34 3-35 3-109 2-44-5Zm353-6 39-8 44-23 40-6 41-16 27 22 19 23 25 9-39 4 14 4-126-5Z"/>
+    <use href="#copse" transform="translate(36 162) scale(1.08)"/>
+    <use href="#fir" transform="translate(63 121) scale(1.24 1.85)"/>
+    <use href="#fir" transform="translate(86 89) scale(1.8 2.42)"/>
+    <use href="#fir" transform="translate(109 135) scale(1 1.4)"/>
+    <use href="#copse" transform="translate(121 162) scale(.94)"/>
+    <use href="#copse" transform="translate(147 177) scale(.82)"/>
+    <use href="#copse" transform="translate(399 174) scale(.62)"/>
+    <use href="#copse" transform="translate(425 155) scale(.86)"/>
+    <use href="#copse" transform="translate(454 137) scale(1.15)"/>
+    <use href="#fir" transform="translate(496 105) scale(1.5 1.8)"/>
+    <use href="#fir" transform="translate(520 64) scale(1.95 2.85)"/>
+    <use href="#fir" transform="translate(545 123) scale(1.24 1.8)"/>
+    <use href="#copse" transform="translate(551 168) scale(.87)"/>
+  </g>
+  <g stroke="var(--mid,#48827b)" stroke-width="1.5" stroke-linecap="round" fill="none">
+    <path d="M19 230h94m23 4h70m-41 9h94m-173-4h28m95-29h34m-38 54h31m185-42h113m-77 6h44m-103 11h60m-140 12h56m-17-26h36m-135 60h68m-13 7h-24"/>
+  </g>
+  <path fill="none" stroke="#ffedbc" stroke-width="2" stroke-linecap="round" d="M280 188h33m-52 7h65m-53 5h18m20 5h34m-83 23h40m5 5h27m-31 6h15m-68 11h51m-16 5h39m-28 9h10m4 6h20"/>
+  <g transform="translate(289 225)">
+    <path stroke="#253534" stroke-width="2" d="M0-54V0"/>
+    <path fill="#ffedbf" d="M-3-48q-19 29-26 43l26-3Z"/>
+    <path fill="#de6034" d="M3-43Q22-27 26-6L3-7ZM0-54l-15 4 15 3Z"/>
+    <path fill="#162f33" d="M-34-3q29 4 66 0L21 5h-45Z"/>
+    <path fill="#c97544" opacity=".6" d="M-18 8h39l-24 3 19 2-15 3Z"/>
+  </g>
+</svg>
+
+    </div>
+    <div class="tools">
+      <h2>最近文章 <small id="count" aria-live="polite"></small></h2>
+      <div class="filters" role="search">
+        <select id="tag" aria-label="按标签筛选" hidden><option value="">全部标签</option></select>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+          <input type="search" placeholder="搜索全文和标签" aria-label="搜索全文和标签" aria-keyshortcuts="/" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
+      </div>
+    </div>
+    <div class="entries"></div>
+    <p id="empty" role="status" hidden>暂时没有公开文章。 <button id="reset" type="button">清除筛选</button></p>
+  </section>
+  <section class="page archive" id="archive" hidden>
+    <h1>文章归档</h1>
+    <p class="no-post">暂时没有公开文章。</p>
+  </section>
+  
+</main>
+<footer class="wrap"><span>Of Dreams and Lucidity</span><a href="#archive">全部文章　→</a></footer>
+<script>const root = document.documentElement;
+const mode = document.querySelector("#mode");
+const home = document.getElementById("home");
+const archive = document.getElementById("archive");
+const site = document.title;
+const pages = new Map([...document.querySelectorAll(".page")].map(page => [page.id, page]));
+const progress = document.getElementById("progress");
+let current = home;
+let originPage = home;
+let listPosition = 0;
+
+function selectTheme(value) {
+  root.dataset.theme = value;
+  mode.setAttribute("aria-pressed", String(value === "dark"));
+}
+selectTheme(root.dataset.theme);
+mode.addEventListener("click", () => {
+  selectTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  try { localStorage.setItem("journal.theme", root.dataset.theme); } catch {}
+});
+
+function updateProgress() {
+  if (progress.hidden) return;
+  const distance = root.scrollHeight - window.innerHeight;
+  progress.style.transform = "scaleX(" + (distance > 0 ? Math.min(1, scrollY / distance) : 0) + ")";
+}
+window.addEventListener("scroll", updateProgress, {passive: true});
+window.addEventListener("resize", updateProgress);
+
+function navigate() {
+  const id = location.hash.slice(1);
+  const section = id.match(/^(post\/[^/]+)\/s\d+$/);
+  const page = pages.get(section ? section[1] : id) || home;
+  const heading = section && document.getElementById(id);
+  const returning = current.matches("article") && page === originPage;
+  if (!current.matches("article") && page.matches("article")) {
+    originPage = current;
+    listPosition = scrollY;
+  }
+  current.hidden = true;
+  current = page;
+  current.hidden = false;
+  progress.hidden = !current.matches("article");
+  if (!progress.hidden) {
+    const back = current.querySelector(".back");
+    back.href = "#" + originPage.id;
+    back.textContent = originPage === archive ? "← 返回归档" : "← 返回首页";
+  }
+  for (const link of document.querySelectorAll("nav a")) {
+    if (link.hash === "#" + current.id) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  document.title = current === home ? site : current.querySelector("h1").textContent + " · " + site;
+  if (heading) {
+    heading.focus({preventScroll: true});
+    heading.scrollIntoView();
+  } else {
+    window.scrollTo(0, returning ? listPosition : 0);
+  }
+  updateProgress();
+}
+window.addEventListener("hashchange", navigate);
+// The browser does not fire hashchange for a second click on the same section.
+document.addEventListener("click", event => {
+  const link = event.target.closest(".toc a, .top");
+  if (link && link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+    event.preventDefault();
+    navigate();
+  }
+});
+navigate();
+
+const search = document.querySelector("input");
+const tag = document.getElementById("tag");
+const count = document.getElementById("count");
+const initialCount = count.textContent;
+const reset = document.getElementById("reset");
+const normalize = text => text.normalize("NFKC").toLowerCase();
+const items = [...document.querySelectorAll(".entry")].map(entry => ({
+  entry,
+  tags: [...entry.querySelectorAll(".meta span")].map(span => span.textContent),
+  article: pages.get(entry.hash.slice(1))
+}));
+const tags = new Set(items.flatMap(item => item.tags));
+for (const label of [...tags].sort((a, b) => a.localeCompare(b, "zh"))) {
+  tag.add(new Option(label, label));
+}
+tag.hidden = !tags.size || items.length < 2;
+document.querySelector(".filters").hidden = reset.hidden = !items.length;
+
+function filter() {
+  const terms = normalize(search.value).split(/\s+/).filter(Boolean);
+  let matches = 0;
+  for (const item of items) {
+    let visible = !tag.value || item.tags.includes(tag.value);
+    if (visible && terms.length) {
+      item.text ??= normalize([
+        item.entry.querySelector("h3").textContent, item.entry.querySelector("p").textContent,
+        ...item.tags, item.article.querySelector(".prose").textContent
+      ].join(" "));
+      visible = terms.every(term => item.text.includes(term));
+    }
+    item.entry.hidden = !visible;
+    if (visible) matches++;
+  }
+  count.textContent = tag.value || terms.length ? matches + " / " + items.length + " 篇" : initialCount;
+  document.getElementById("empty").hidden = matches > 0;
+}
+function resetFilters() {
+  search.value = tag.value = "";
+  filter();
+  search.focus();
+}
+search.addEventListener("input", filter);
+tag.addEventListener("change", filter);
+reset.addEventListener("click", resetFilters);
+document.addEventListener("keydown", event => {
+  if (current !== home || !items.length || event.isComposing ||
+      event.ctrlKey || event.altKey || event.metaKey) return;
+  if (event.key === "/" && !event.target.matches("input,select")) {
+    event.preventDefault();
+    search.focus();
+  } else if (event.key === "Escape" && event.target === search) {
+    event.preventDefault();
+    resetFilters();
+  } else if (event.key === "Enter" && event.target === search) {
+    items.find(item => !item.entry.hidden)?.entry.click();
+  }
+});
+filter();
+
+for (const code of document.querySelectorAll(".prose pre > code")) {
+  const bar = document.createElement("div");
+  bar.className = "code-bar";
+  const language = [...code.classList].find(name => name.startsWith("language-"));
+  bar.textContent = language?.slice(9) || "代码";
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.textContent = "复制代码";
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copy.textContent = "已复制";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = "已选中，请手动复制";
+    }
+    setTimeout(() => { copy.textContent = "复制代码"; }, 2200);
+  });
+  bar.append(copy);
+  code.parentElement.before(bar);
+}
+</script>
+</body>
+</html>
