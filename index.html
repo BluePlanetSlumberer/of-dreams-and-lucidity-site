@@ -261,7 +261,7 @@ footer{margin-top:64px;margin-bottom:35px;color:var(--muted);font-size:13px}
 
     </div>
     <div class="tools">
-      <h2>最近文章 <small id="count" aria-live="polite"></small></h2>
+      <h2>最近文章 <small id="count" aria-live="polite">1 篇</small></h2>
       <div class="filters" role="search">
         <select id="tag" aria-label="按标签筛选" hidden><option value="">全部标签</option></select>
         <label class="search">
@@ -271,14 +271,33 @@ footer{margin-top:64px;margin-bottom:35px;color:var(--muted);font-size:13px}
         </label>
       </div>
     </div>
-    <div class="entries"></div>
-    <p id="empty" role="status" hidden>暂时没有公开文章。 <button id="reset" type="button">清除筛选</button></p>
+    <div class="entries"><a class="entry" href="#post/%E5%BE%80%E8%BF%94%E7%9A%84%E5%B9%B3%E5%9D%87%E9%80%9F%E5%BA%A6%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9F"><div class="meta"><span>写作示例</span><time datetime="2026-12-27">2026.12.27</time><small>约 1 分钟</small></div><h3>往返的平均速度怎么算？</h3><p>去程骑了 6 公里，时速 12 公里。沿原路返回，时速 18 公里。直觉告诉我，平均时速是 15 公里。把时间算一遍，结果却是 14.4 公里。</p><i aria-hidden="true">↗</i></a></div>
+    <p id="empty" role="status" hidden>没有找到相符的文章，换个关键词试试。 <button id="reset" type="button">清除筛选</button></p>
   </section>
   <section class="page archive" id="archive" hidden>
     <h1>文章归档</h1>
-    <p class="no-post">暂时没有公开文章。</p>
+    <h2>2026</h2><details class="month" open><summary>12 月<small>1 篇</small></summary><a class="archive-link" href="#post/%E5%BE%80%E8%BF%94%E7%9A%84%E5%B9%B3%E5%9D%87%E9%80%9F%E5%BA%A6%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9F"><time>2026.12.27</time><b>往返的平均速度怎么算？</b></a></details>
   </section>
-  
+  <article id="post/%E5%BE%80%E8%BF%94%E7%9A%84%E5%B9%B3%E5%9D%87%E9%80%9F%E5%BA%A6%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9F" class="page article" hidden><a class="back" href="#home">← 返回首页</a><div class="meta"><span>写作示例</span><time datetime="2026-12-27">2026.12.27</time><small>约 1 分钟</small></div><h1>往返的平均速度怎么算？</h1><details class="toc"><summary>文章目录 · 2 节</summary><a class="h2" href="#post/%E5%BE%80%E8%BF%94%E7%9A%84%E5%B9%B3%E5%9D%87%E9%80%9F%E5%BA%A6%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9F/s1">我漏掉了什么</a><a class="h2" href="#post/%E5%BE%80%E8%BF%94%E7%9A%84%E5%B9%B3%E5%9D%87%E9%80%9F%E5%BA%A6%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9F/s2">换个条件试试</a></details><div class="prose"><p>去程骑了 6 公里，时速 12 公里。沿原路返回，时速 18 公里。直觉告诉我，平均时速是 15 公里。把时间算一遍，结果却是 14.4 公里。</p>
+<h2 id="post/%E5%BE%80%E8%BF%94%E7%9A%84%E5%B9%B3%E5%9D%87%E9%80%9F%E5%BA%A6%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9F/s1" tabindex="-1">我漏掉了什么</h2>
+<p>去程花了 30 分钟，回程花了 20 分钟。总共骑了 12 公里，用了 50 分钟。</p>
+<p>把总路程 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>s</mi></mrow></math></span> 除以总时间 <span class="math inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>t</mi></mrow></math></span>，就能算出平均时速。</p>
+<div class="math block">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover><mrow><mi>v</mi></mrow><mo stretchy="true">¯</mo></mover><mo>=</mo><mfrac><mrow><mi>s</mi></mrow><mrow><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>12</mn></mrow><mrow><mn>30</mn><mo>/</mo><mn>60</mn><mo>+</mo><mn>20</mn><mo>/</mo><mn>60</mn></mrow></mfrac><mo>=</mo><mn>14.4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">h</mi></mrow></mrow></math>
+</div>
+<p>用 Python 验算一下。</p>
+<pre><code class="language-python"><span class="n">distance</span> <span class="o">=</span> <span class="mi">6</span>
+<span class="n">speeds</span> <span class="o">=</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span>
+<span class="n">hours</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">distance</span> <span class="o">/</span> <span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">speeds</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"平均时速为 </span><span class="si">{</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">distance</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">hours</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> 公里"</span><span class="p">)</span>
+</code></pre>
+<p>直接对两个时速求平均，相当于假设两段路花的时间一样。这里两段路一样长，骑得慢的那一段却多花了 10 分钟，所以平均时速更接近 12 公里。</p>
+<h2 id="post/%E5%BE%80%E8%BF%94%E7%9A%84%E5%B9%B3%E5%9D%87%E9%80%9F%E5%BA%A6%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9F/s2" tabindex="-1">换个条件试试</h2>
+<p>如果去程和回程都骑 30 分钟，两个时速还是 12 和 18 公里，平均时速就是 15 公里了。只是这样骑，回程会多走 3 公里。</p>
+<blockquote>
+<p>下次再遇到平均值，先问一句，每一项占的分量一样吗？</p>
+</blockquote>
+</div><a class="top" href="#post/%E5%BE%80%E8%BF%94%E7%9A%84%E5%B9%B3%E5%9D%87%E9%80%9F%E5%BA%A6%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9F">返回文首 ↑</a></article>
 </main>
 <footer class="wrap"><span>Of Dreams and Lucidity</span><a href="#archive">全部文章　→</a></footer>
 <script>const root = document.documentElement;
